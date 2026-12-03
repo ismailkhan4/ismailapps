@@ -104,6 +104,11 @@ const trail = crumbs ?? [{ href: '/', label: 'Home' }, { label: title }];
   .legal-body :global(li) {
     color: var(--color-ink-muted);
   }
+  .legal-body :global(p + p),
+  .legal-body :global(p + ul),
+  .legal-body :global(ul + p) {
+    margin-top: 0.9rem;
+  }
   .legal-body :global(strong) {
     color: var(--color-ink);
   }

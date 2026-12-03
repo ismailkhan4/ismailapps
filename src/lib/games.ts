@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import downTheMountainCover from '../assets/games/down-the-mountain/cover.jpg';
 import koimereCover from '../assets/games/koimere-cover.png';
 import lamplightCover from '../assets/games/lamplight/cover.jpg';
 import yolkPostCover from '../assets/games/yolk-post/cover.png';
@@ -61,6 +62,20 @@ export const games: Game[] = [
     links: {
       privacy: '/games/yolk-post/privacy-policy',
       terms: '/games/yolk-post/terms-and-conditions',
+    },
+  },
+  {
+    slug: 'down-the-mountain',
+    name: 'Down the Mountain',
+    tagline: 'An endless sled run',
+    summary: 'Pull back, let go and ride your sled from the snowy peaks to the village, the jungle, the desert and the city.',
+    status: 'in-development',
+    platforms: ['Android'],
+    cover: downTheMountainCover,
+    coverAlt: 'Mia, in a blue bobble hat and scarf, rides a wooden sled across the snow past a fence and pine trees',
+    links: {
+      privacy: '/games/down-the-mountain/privacy-policy',
+      terms: '/games/down-the-mountain/terms-and-conditions',
     },
   },
 ];

@@ -1,0 +1,113 @@
+---
+/**
+ * Down the Mountain's privacy policy (the Android game). Linked from Google Play and from the game.
+ * Facts come from the build of 3 December 2026: the only permission is vibration (no internet), Android backup
+ * is off, the save file stays on the device, and there are no ads, accounts, purchases or analytics.
+ * If the build gains an ad SDK, Play Games sign-in or anything else online, this page must change first.
+ */
+import LegalLayout from '../../../layouts/LegalLayout.astro';
+import { site } from '../../../lib/site';
+
+const toc = [
+  { id: 'who', label: 'Who we are' },
+  { id: 'summary', label: 'In short' },
+  { id: 'device', label: 'Saved on your device' },
+  { id: 'google', label: 'Google Play' },
+  { id: 'contact', label: 'If you email us' },
+  { id: 'children', label: 'Children' },
+  { id: 'permissions', label: 'Permissions' },
+  { id: 'delete', label: 'Deleting your data' },
+  { id: 'rights', label: 'Your rights' },
+  { id: 'changes', label: 'Changes' },
+];
+---
+
+<LegalLayout
+  title="Down the Mountain privacy policy"
+  description="How the Down the Mountain sled game for Android handles data: progress stays on your phone, and there are no accounts, ads, analytics or purchases."
+  updated="3 December 2026"
+  toc={toc}
+  crumbs={[
+    { href: '/', label: 'Home' },
+    { href: '/games', label: 'Games' },
+    { href: '/games/down-the-mountain', label: 'Down the Mountain' },
+    { label: 'Privacy policy' },
+  ]}
+>
+  <p>
+    This policy covers <strong>Down the Mountain</strong>, our sled game for Android. It explains what data the game handles
+    and what you can do about it. The website has its own <a href="/privacy">privacy policy</a>.
+  </p>
+
+  <h2 id="who">Who we are</h2>
+  <p>
+    Down the Mountain is made by IsmailApps, the name under which {site.founder.legalName} publishes software and games. It is
+    not a registered company yet. The person responsible for your data (the controller) is:
+  </p>
+  <address>
+    {site.founder.legalName}<br />
+    {site.founder.postalAddress}<br />
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </address>
+
+  <h2 id="summary">In short</h2>
+  <ul>
+    <li>The game <strong>does not collect or share any personal data</strong>.</li>
+    <li>Your progress is saved <strong>only on your phone</strong>. We never receive it.</li>
+    <li>There are no accounts, ads, analytics or purchases, and the game does not connect to the internet.</li>
+  </ul>
+
+  <h2 id="device">Saved on your device</h2>
+  <p>
+    The game keeps a save file in its private storage on your phone. It holds your coins and cash (both are game money),
+    upgrades, riders, sleds and other items, your best distances and play totals, daily rewards and challenges, and your
+    settings. The game does not send this file anywhere.
+  </p>
+
+  <h2 id="google">Google Play</h2>
+  <p>
+    If you install the game from Google Play, Google handles your download under the{' '}
+    <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. Google Play shows us totals, such as
+    the number of installs, and may show us crash reports that do not name you. It also shows us any review you post.
+  </p>
+
+  <h2 id="contact">If you email us</h2>
+  <p>
+    If you write to us, we receive your email address and what you tell us, and use it only to answer you. If you ask to join
+    a test, we add the Google account email you give us to the tester list in Google Play. You can ask us to delete either at
+    any time. <strong>Legal basis:</strong> answering you is our legitimate interest (Art. 6(1)(f) GDPR), and joining a test is
+    your choice (Art. 6(1)(a) GDPR).
+  </p>
+
+  <h2 id="children">Children</h2>
+  <p>
+    The game does not ask for or collect personal information from anyone, including children. It has no chat and no way to
+    contact other players. If you are a parent and have a question, email{' '}
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2 id="permissions">Permissions</h2>
+  <p>
+    The game uses one permission, <strong>vibration</strong>, for small buzzes when you crash, boost or win a reward. You can
+    turn it off in Settings.
+  </p>
+
+  <h2 id="delete">Deleting your data</h2>
+  <p>
+    Uninstalling the game, or clearing its storage in Android's settings, deletes your progress from the phone. We have no
+    copy, so it cannot be restored afterwards.
+  </p>
+
+  <h2 id="rights">Your rights</h2>
+  <p>
+    You can ask us about any personal data we hold about you, and ask us to correct or delete it. From the game itself, we hold
+    none. You can also complain to a data protection supervisory authority. Email{' '}
+    <a href={`mailto:${site.email}`}>{site.email}</a> and we will reply within a month.
+  </p>
+
+  <h2 id="changes">Changes</h2>
+  <p>
+    If the game starts handling data differently, for example by adding ads or sign-in, we will update this page and the date
+    at the top before that version is released.
+  </p>
+</LegalLayout>
