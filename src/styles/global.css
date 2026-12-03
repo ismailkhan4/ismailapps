@@ -33,6 +33,38 @@
   --color-ink-rule: #333833; /* lines on ink (decorative) */
   --color-ink-soft: #a3a8a1; /* secondary text on ink: 7.6:1 */
   --color-signal-tint: #d6f0df; /* secondary text on signal-ink: 5.5:1 */
+  /* Games only ("the pond room"): the game's own world inside the studio frame.
+     Never used on studio pages. Ratios on pond-deep / pond:
+     foam 14.0 / 11.2 · foam-soft 8.3 / 6.7 · lily 7.3 / 5.8 · koi 5.9 / 4.8 */
+  --color-pond-deep: #0c2321;
+  --color-pond: #123631;
+  --color-pond-raised: #1a443d;
+  --color-pond-rule: #2b5249; /* decorative lines on pond */
+  --color-foam: #e7efe9;
+  --color-foam-soft: #a9bdb4;
+  --color-lily: #8db879;
+  --color-koi: #f07a4a;
+  /* Lamplight only ("the night room"), from the game's own palette (Pure Black Amber).
+     Ratios on night / night-raised: cream 17.1 / 15.0 · cream-soft 9.2 / 8.1 · amber 10.8 / 9.5 ·
+     amber-ink on amber 9.2 */
+  --color-night: #0b0a09;
+  --color-night-raised: #1b1a18;
+  --color-night-rule: #2e2b27; /* decorative lines on night */
+  --color-cream: #f2eee6;
+  --color-cream-soft: #b5b0a6;
+  --color-amber: #ffb02e;
+  --color-amber-ink: #2b1a05;
+  /* Yolk Post only ("the yolk room"), from the game's own palette (ui/style.gd).
+     Ratios on yolk-night / yolk-raised: shell 15.7 / 13.2 · shell-soft 8.8 / 7.4 · yolk 10.8 / 9.1 ·
+     yolk-night on yolk 10.8. Red is danger only, as in the game: never text. */
+  --color-yolk-night: #1a1b3a;
+  --color-yolk-raised: #26284f;
+  --color-yolk-rule: #383b6e; /* decorative lines on yolk-night */
+  --color-shell: #fff8e7;
+  --color-shell-soft: #b8bbd6;
+  --color-yolk: #ffc928;
+  --color-courier: #2340d9;
+  --color-crack: #ff4d3d;
 
   --font-*: initial;
   --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
@@ -617,6 +649,148 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* The pond room: the games sub-brand's surface                        */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Same frame, type, spacing and components as the studio; only the water changes.
+     The room re-points the studio's colour roles at the game's palette, so every shared
+     component (breadcrumbs, buttons, forms, rows) adapts without per-component overrides.
+     Pair with data-theme="pond" so the header follows. */
+  .pond-room {
+    --color-paper: var(--color-pond-deep);
+    --color-surface: var(--color-pond-raised);
+    --color-ink: var(--color-foam);
+    --color-ink-muted: var(--color-foam-soft);
+    --color-rule: var(--color-pond-rule);
+    --color-signal: var(--color-lily);
+    --color-signal-ink: var(--color-lily);
+    --color-live: var(--color-lily);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .pond-room ::selection {
+    background: var(--color-foam);
+    color: var(--color-pond-deep);
+  }
+  .pond-room .btn-primary {
+    background: var(--color-foam);
+    color: var(--color-pond-deep);
+  }
+  .pond-room .btn-primary:hover {
+    background: var(--color-lily);
+  }
+  /* A light pad floating in the pond: studio paper roles again, for the interactive pieces
+     (puzzle, waitlist form) that were designed and contrast-checked on paper. */
+  .foam-panel {
+    --color-paper: #f2f3ef;
+    --color-surface: #fafaf8;
+    --color-ink: #121412;
+    --color-ink-muted: #555a54;
+    --color-rule: #d3d6d0;
+    --color-signal: #129a4c;
+    --color-signal-ink: #0b6b3a;
+    --color-live: #0b6b3a;
+    margin-inline: clamp(0.5rem, 1.2vw, 1rem);
+    border-radius: var(--radius-xl);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .foam-panel .btn-primary {
+    background: var(--color-signal-ink);
+    color: var(--color-white);
+  }
+  .foam-panel .btn-primary:hover {
+    background: var(--color-ink);
+  }
+  .foam-panel ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  /* Status chip in the game's own colours: lily ring = in development, koi dot = live. */
+  .pond-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.3em 0.75em;
+    border: 1px solid var(--color-pond-rule);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.35;
+    color: var(--color-foam);
+    background: color-mix(in srgb, var(--color-pond-deep) 70%, transparent);
+  }
+  .pond-chip::before {
+    content: '';
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-lily);
+  }
+  .pond-chip.is-live::before {
+    border: 0;
+    background: var(--color-koi);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The night room: Lamplight's surface (same idea as the pond room)    */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Pair with data-theme="lamp" so the header follows. Amber is only for light: links,
+     the one main button, lit things. */
+  .lamp-room {
+    --color-paper: var(--color-night);
+    --color-surface: var(--color-night-raised);
+    --color-ink: var(--color-cream);
+    --color-ink-muted: var(--color-cream-soft);
+    --color-rule: var(--color-night-rule);
+    --color-signal: var(--color-amber);
+    --color-signal-ink: var(--color-amber);
+    --color-live: var(--color-amber);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .lamp-room ::selection {
+    background: var(--color-amber);
+    color: var(--color-amber-ink);
+  }
+  .lamp-room .btn-primary {
+    background: var(--color-amber);
+    color: var(--color-amber-ink);
+  }
+  .lamp-room .btn-primary:hover {
+    background: var(--color-cream);
+  }
+  /* Status chip: an amber ring = in testing / development, a lit amber dot = live. */
+  .lamp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.3em 0.75em;
+    border: 1px solid var(--color-night-rule);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.35;
+    color: var(--color-cream);
+    background: color-mix(in srgb, var(--color-night) 70%, transparent);
+  }
+  .lamp-chip::before {
+    content: '';
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-amber);
+  }
+  .lamp-chip.is-live::before {
+    border: 0;
+    background: var(--color-amber);
+    box-shadow: 0 0 0.6em var(--color-amber);
+  }
+}
+
 /* Cross-document page transitions (no JS). Old page lifts away, new page rises in. */
 @view-transition {
   navigation: auto;
@@ -646,5 +820,61 @@
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The yolk room: Yolk Post's surface (same idea as the pond room)     */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Pair with data-theme="yolk" so the header follows. Yolk is for the one main button,
+     links and the egg; courier blue and crack red stay decoration, as in the game. */
+  .yolk-room {
+    --color-paper: var(--color-yolk-night);
+    --color-surface: var(--color-yolk-raised);
+    --color-ink: var(--color-shell);
+    --color-ink-muted: var(--color-shell-soft);
+    --color-rule: var(--color-yolk-rule);
+    --color-signal: var(--color-yolk);
+    --color-signal-ink: var(--color-yolk);
+    --color-live: var(--color-yolk);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .yolk-room ::selection {
+    background: var(--color-yolk);
+    color: var(--color-yolk-night);
+  }
+  .yolk-room .btn-primary {
+    background: var(--color-yolk);
+    color: var(--color-yolk-night);
+  }
+  .yolk-room .btn-primary:hover {
+    background: var(--color-shell);
+  }
+  /* Status chip: a yolk ring = in testing / development, a solid yolk = live. */
+  .yolk-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.3em 0.75em;
+    border: 1px solid var(--color-yolk-rule);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.35;
+    color: var(--color-shell);
+    background: color-mix(in srgb, var(--color-yolk-night) 70%, transparent);
+  }
+  .yolk-chip::before {
+    content: '';
+    width: 0.55em;
+    height: 0.7em;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    border: 1.5px solid var(--color-yolk);
+  }
+  .yolk-chip.is-live::before {
+    border: 0;
+    background: var(--color-yolk);
   }
 }

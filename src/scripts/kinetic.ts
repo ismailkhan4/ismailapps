@@ -85,7 +85,10 @@ if (hero && lensLine) {
     title.style.setProperty('--shift-1', `${(-s * 7).toFixed(2)}vw`);
     title.style.setProperty('--shift-2', `${(s * 5).toFixed(2)}vw`);
 
-    if (reduce) return;
+    // Weight proximity only follows a real cursor. On touch the lens just drifts:
+    // rewriting font-weight on every letter each frame forces layout, which cost
+    // ~1.5 s of main-thread style/layout on a throttled phone (PageSpeed, Nov 2026).
+    if (reduce || !fine) return;
     const lx = box.left + x;
     const ly = box.top + y;
     const reach = Math.max(r * 2.1, box.fs * 1.6);
@@ -347,7 +350,8 @@ if (crews.length) {
 /* ------------------------------------------------------------------ */
 const header = document.querySelector<HTMLElement>('[data-site-header]');
 if (header) {
-  const themed = [...document.querySelectorAll<HTMLElement>('[data-theme]')];
+  const water = document.querySelector<HTMLElement>('[data-water]');
+  const themed = [...document.querySelectorAll<HTMLElement>('[data-theme]:not(.cf-turnstile)')];
   const meter = header.querySelector<HTMLElement>('[data-meter]');
   const mv = header.querySelector<HTMLElement>('[data-meter-v]');
   const ms = header.querySelector<HTMLElement>('[data-meter-s]');
@@ -360,8 +364,16 @@ if (header) {
         const r = el.getBoundingClientRect();
         if (r.top <= probe && r.bottom >= probe) theme = el.dataset.theme ?? '';
       }
+      // Above the first themed region (the page's own top), keep the page's starting surface.
+      const first = themed[0];
+      if (!theme && first && first.getBoundingClientRect().top > probe) theme = header.dataset.startTheme ?? '';
       header.classList.toggle('on-ink', theme === 'ink');
       header.classList.toggle('on-live', theme === 'live');
+      header.classList.toggle('on-pond', theme === 'pond');
+      header.classList.toggle('on-lamp', theme === 'lamp');
+      header.classList.toggle('on-yolk', theme === 'yolk');
+      // Games hero: see-through only at rest at the very top; solid as soon as you scroll.
+      header.classList.toggle('on-water', !!water && scrollY < 4);
 
       const max = document.documentElement.scrollHeight - vh();
       const page = max > 0 ? clamp(scrollY / max) : 0;
