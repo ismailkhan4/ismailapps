@@ -65,6 +65,17 @@
   --color-yolk: #ffc928;
   --color-courier: #2340d9;
   --color-crack: #ff4d3d;
+  /* Down the Mountain only ("the snow room"), from the game's own palette (main/ui_kit.gd).
+     Ratios on snow / snow-raised / snow-sky: peak 13.2 / 11.7 / 9.9 · peak-soft 6.9 / 6.1 / 5.2 ·
+     peak on scarf 7.9. Sled blue on snow 6.4. */
+  --color-snow: #f3f9ff;
+  --color-snow-raised: #dcecfb;
+  --color-snow-sky: #b9defc;
+  --color-snow-rule: #b3cfe8; /* decorative lines on snow */
+  --color-peak: #16295c;
+  --color-peak-soft: #44557f;
+  --color-sled: #1d56bd;
+  --color-scarf: #ffb52e;
 
   --font-*: initial;
   --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
@@ -876,5 +887,45 @@
   .yolk-chip.is-live::before {
     border: 0;
     background: var(--color-yolk);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The snow room: Down the Mountain's surface (the one daylight room)  */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Pair with data-theme="slope" so the header follows. Scarf gold is for the one main button. */
+  .snow-room {
+    --color-paper: var(--color-snow);
+    --color-surface: var(--color-snow-raised);
+    --color-ink: var(--color-peak);
+    --color-ink-muted: var(--color-peak-soft);
+    --color-rule: var(--color-snow-rule);
+    --color-signal: var(--color-sled);
+    --color-signal-ink: var(--color-sled);
+    --color-live: var(--color-sled);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .snow-room ::selection {
+    background: var(--color-scarf);
+    color: var(--color-peak);
+  }
+  .snow-room .btn-primary {
+    background: var(--color-scarf);
+    color: var(--color-peak);
+  }
+  .snow-room .btn-primary:hover {
+    background: var(--color-peak);
+    color: var(--color-snow);
+  }
+  .snow-chip {
+    padding: 0.3em 0.75em;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.35;
+    color: var(--color-peak);
+    background: var(--color-snow);
   }
 }

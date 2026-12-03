@@ -6,7 +6,7 @@ import { getServices } from '../../lib/content';
 
 interface Props {
   /** Initial surface, so the bar is right before the scroll driver runs. */
-  theme?: 'pond' | 'lamp' | 'yolk' | undefined;
+  theme?: 'pond' | 'lamp' | 'yolk' | 'slope' | undefined;
 }
 const { theme } = Astro.props;
 const services = await getServices();
@@ -203,6 +203,24 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   .site-header:global(.on-yolk) .meter-line {
     visibility: hidden;
   }
+  /* Down the Mountain: the bar is snow, with the game's gold for the one button. */
+  .site-header:global(.on-slope) {
+    background-color: var(--color-snow);
+    color: var(--color-peak);
+    border-color: var(--color-snow-rule);
+  }
+  .site-header:global(.on-slope) :global(.header-cta) {
+    background: var(--color-scarf);
+    color: var(--color-peak);
+  }
+  .site-header:global(.on-slope) :global(.header-cta:hover) {
+    background: var(--color-peak);
+    color: var(--color-snow);
+  }
+  .site-header:global(.on-slope) .meter,
+  .site-header:global(.on-slope) .meter-line {
+    visibility: hidden;
+  }
   .site-header:global(.on-pond) :global(.header-cta) {
     background: var(--color-foam);
     color: var(--color-pond-deep);
@@ -219,7 +237,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   .site-header:global(.on-live) :focus-visible,
   .site-header:global(.on-pond) :focus-visible,
   .site-header:global(.on-lamp) :focus-visible,
-  .site-header:global(.on-yolk) :focus-visible {
+  .site-header:global(.on-yolk) :focus-visible,
+  .site-header:global(.on-slope) :focus-visible {
     outline-color: currentColor;
   }
   .site-header:global(.on-live) :global(.header-cta) {

@@ -1,0 +1,312 @@
+---
+/**
+ * /games/down-the-mountain: the game's page, in "the snow room" (the game's own palette inside the studio frame).
+ * Every picture is real: gameplay frames rendered by the game (games/down-the-mountain/game/tools/shot_biomes.gd)
+ * and its own logo. Facts match the build of 3 December 2026; update them when the build changes.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Button from '../../components/ui/Button.astro';
+import { games, statusLabel } from '../../lib/games';
+import { provider } from '../../lib/seo';
+import { site } from '../../lib/site';
+import wordmark from '../../assets/games/down-the-mountain/wordmark.png';
+import snow from '../../assets/games/down-the-mountain/snow.jpg';
+import village from '../../assets/games/down-the-mountain/village.jpg';
+import jungle from '../../assets/games/down-the-mountain/jungle.jpg';
+import desert from '../../assets/games/down-the-mountain/desert.jpg';
+import city from '../../assets/games/down-the-mountain/city.jpg';
+
+const game = games.find((g) => g.slug === 'down-the-mountain')!;
+
+const steps = [
+  { title: 'Pull back and let go', detail: 'The sled launches like a slingshot. A longer pull gives you a faster start.' },
+  { title: 'Steer anywhere', detail: 'There are no lanes. Slide your finger to weave past trees and rocks and pick up coins.' },
+  { title: 'Jump, flip, land it', detail: 'Tap to jump, then flip or spin in the air. A clean landing pays extra coins.' },
+];
+
+const places = [
+  { name: 'The mountains', detail: 'Pine forests, a frozen lake and an icy pass.', img: snow },
+  { name: 'The village', detail: 'Earth roads, gardens and people out for a walk.', img: village },
+  { name: 'The jungle', detail: 'A muddy trail under palms and bamboo.', img: jungle },
+  { name: 'The desert', detail: 'Dunes, red rocks and plenty of cacti.', img: desert },
+  { name: 'The city', detail: 'Streets with cars coming the other way.', img: city },
+];
+
+const testerMail = `mailto:${site.email}?subject=${encodeURIComponent('Down the Mountain tester')}&body=${encodeURIComponent(
+  'Hi, I would like to test Down the Mountain on Android.\n\nThe Google account email I use on my phone:\n',
+)}`;
+
+const gameLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: game.name,
+  description: game.summary,
+  genre: ['Racing', 'Arcade', 'Casual'],
+  gamePlatform: game.platforms,
+  operatingSystem: 'Android',
+  applicationCategory: 'Game',
+  publisher: provider,
+};
+---
+
+<BaseLayout
+  title={`${game.name}, an endless sled run`}
+  description={`${game.name}: ${game.summary} A sled game for Android by IsmailApps.`}
+  headerTheme="slope"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(gameLd)} />
+  </Fragment>
+
+  <div class="snow-room" data-theme="slope">
+    <section class="hero" aria-labelledby="game-title">
+      <div class="container-site hero-grid">
+        <div class="hero-text">
+          <Breadcrumbs items={[{ href: '/', label: 'Home' }, { href: '/games', label: 'Games' }, { label: game.name }]} />
+          <h1 id="game-title" class="game-title">
+            <Image src={wordmark} alt={game.name} widths={[480, 800, 1200]} sizes="(min-width: 56.25rem) 38rem, 92vw" loading="eager" class="wordmark" />
+          </h1>
+          <p class="hero-lead">{game.summary}</p>
+          <div class="hero-actions">
+            <Button href="#test" arrow event="cta_click" location="game-hero:down-the-mountain">Help us test</Button>
+            <span class="snow-chip">{statusLabel(game.status)} for {game.platforms.join(' and ')}</span>
+          </div>
+        </div>
+        <Image
+          src={snow}
+          alt="Down the Mountain, seen from behind the sled: Mia rides down a snowy run between pine trees, 421 metres in, with mountains ahead."
+          widths={[320, 540]}
+          sizes="(min-width: 56.25rem) 21rem, 66vw"
+          loading="eager"
+          class="phone"
+        />
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="loop-title">
+      <div class="container-site">
+        <h2 id="loop-title" class="t-h2 heading">One more run.</h2>
+        <ol class="steps">
+          {
+            steps.map((s) => (
+              <li>
+                <h3 class="step-title">{s.title}</h3>
+                <p class="step-detail">{s.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section places-band" id="places" aria-labelledby="places-title">
+      <div class="container-site places-head">
+        <h2 id="places-title" class="t-h2 heading">The road forks. You pick the way.</h2>
+        <p class="t-lead">Each run is one long ride. Go left or right at a fork and the world around you changes.</p>
+      </div>
+      <ul class="places" aria-label="The five places in Down the Mountain" tabindex="0">
+        {
+          places.map((p) => (
+            <li>
+              <Image src={p.img} alt={`${p.name} in Down the Mountain`} widths={[320, 540]} sizes="(min-width: 80rem) 15rem, 60vw" loading="lazy" class="place-img" />
+              <h3 class="place-name">{p.name}</h3>
+              <p class="place-detail">{p.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section" id="test" aria-labelledby="test-title">
+      <div class="container-site test">
+        <h2 id="test-title" class="t-h2 heading">Be first down the slope.</h2>
+        <div class="test-body">
+          <p>
+            We are getting Down the Mountain ready for Google Play. To help test it, email us the Google account you use on
+            your Android phone, and we will send you the link when the test opens.
+          </p>
+          <Button href={testerMail} arrow event="cta_click" location="game-test:down-the-mountain">Email us to join</Button>
+          <p class="t-mono test-mail">{site.email}</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="container-site game-back" aria-label="Down the Mountain and more from IsmailApps">
+      <a href="/games" class="link"><span class="link-arrow" aria-hidden="true">←</span> All games</a>
+      <span class="legal-links">
+        {game.links?.privacy && <a href={game.links.privacy} class="link">Privacy policy</a>}
+        {game.links?.terms && <a href={game.links.terms} class="link">Terms and conditions</a>}
+      </span>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  /* The game's sky, with the slope cutting across the bottom. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem);
+    background: linear-gradient(var(--color-snow-sky), var(--color-snow-raised));
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 24%;
+    background: var(--color-snow);
+    clip-path: polygon(0 20%, 100% 75%, 100% 100%, 0 100%);
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 2.5rem 4rem;
+    align-items: center;
+  }
+  .hero-text {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .game-title {
+    margin: 0;
+  }
+  .wordmark {
+    display: block;
+    width: min(38rem, 100%);
+    height: auto;
+  }
+  .hero-lead {
+    margin: 0;
+    max-width: 38ch;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .phone {
+    display: block;
+    width: min(21rem, 72vw);
+    height: auto;
+    margin-inline: auto;
+    border: 0.5rem solid var(--color-peak);
+    border-radius: 2.25rem;
+  }
+  @media (width >= 56.25rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  .heading {
+    margin: 0;
+    max-width: 16ch;
+  }
+  .steps {
+    list-style: none;
+    display: grid;
+    gap: 2rem;
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+    padding: 0;
+  }
+  .step-title {
+    margin: 0 0 0.5rem;
+    font-size: var(--step-2);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .step-detail {
+    margin: 0;
+    max-width: 36ch;
+    color: var(--color-ink-muted);
+  }
+  @media (width >= 56.25rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .places-band {
+    background: var(--color-surface);
+  }
+  .places-head {
+    display: grid;
+    gap: 1rem 4rem;
+  }
+  .places-head p {
+    margin: 0;
+    max-width: 42ch;
+    color: var(--color-ink-muted);
+  }
+  @media (width >= 56.25rem) {
+    .places-head {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+    }
+  }
+  .places {
+    list-style: none;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(13rem, 1fr);
+    gap: 1.25rem;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0 var(--gutter) 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .place-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+  .place-name {
+    margin: 1rem 0 0.25rem;
+    font-size: var(--step-1);
+  }
+  .place-detail {
+    margin: 0;
+    color: var(--color-ink-muted);
+  }
+
+  .test {
+    display: grid;
+    gap: 1.5rem 4rem;
+  }
+  .test-body {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .test-body p {
+    margin: 0;
+    max-width: 48ch;
+  }
+  .test-mail {
+    color: var(--color-ink-muted);
+  }
+  @media (width >= 56.25rem) {
+    .test {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .game-back {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: clamp(2rem, 4vw, 3rem);
+  }
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+</style>

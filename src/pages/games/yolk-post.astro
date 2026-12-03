@@ -3,7 +3,7 @@
  * /games/yolk-post: the game's page, in "the yolk room" (Yolk Post's own palette inside the studio frame).
  * Every picture is real: the world frames are rendered by the game itself in release mode
  * (yolk-post/game/tools/web_shots.gd), the crack frame is a store screenshot (tools/store_shots.gd).
- * Facts (worlds, deliveries, bosses, ads rules, the one purchase) match build 1.0.0; update them when
+ * Facts (worlds, deliveries, bosses, ads rules, nothing sold) match build 1.1.0; update them when
  * the build changes.
  */
 import { Image } from 'astro:assets';
@@ -47,9 +47,9 @@ const facts = [
 
 const fair = [
   { title: 'No lives, no energy, no timers', detail: 'Play as long as you like. Nothing makes you wait, and there are no loot boxes.' },
-  { title: 'Ads only between deliveries', detail: 'Never during play and never right after a crack. Short ads come between some deliveries, at most one every three.' },
-  { title: 'One purchase, then no ads', detail: 'World 1 is free. One purchase opens every other world and removes all ads. A grown-up check comes first.' },
-  { title: 'Help when you’re stuck', detail: 'After eight cracks on a delivery, Bubble Wrap gives Shelly a free helping hand, or you can choose a short video to skip it. Never on a boss.' },
+  { title: 'Ads only if you choose', detail: 'A short video can earn you extras, such as more coins. Skip them all and you still get the whole game.' },
+  { title: 'Nothing to buy', detail: 'Finish a world to open the next one. Nothing in the game is sold for real money.' },
+  { title: 'Help when you’re stuck', detail: 'Every delivery starts with free Bubble Wrap that saves Shelly from one crack. After eight cracks, you can choose a short video to skip it, except on a boss.' },
 ];
 
 const testerMail = `mailto:${site.email}?subject=${encodeURIComponent('Yolk Post tester')}&body=${encodeURIComponent(
@@ -190,7 +190,7 @@ const gameLd = {
           </p>
           <p class="crack-more">
             Earn stamps for Intact, No wobble and Express deliveries, find 72 lost parcels hidden along the route, and dress Gus
-            and Shelly in caps and plasters you unlock by playing. None of them are for sale.
+            and Shelly in outfits you unlock as you play.
           </p>
         </div>
         <figure class="device device-tilt">
@@ -208,7 +208,7 @@ const gameLd = {
 
     <section class="section fair" aria-labelledby="fair-title">
       <div class="container-site fair-grid">
-        <h2 id="fair-title" class="t-h2 fair-title">Free to start, and fair about it.</h2>
+        <h2 id="fair-title" class="t-h2 fair-title">Free, and fair about it.</h2>
         <ul class="fair-list">
           {
             fair.map((f) => (
