@@ -14,17 +14,17 @@ import Hero from '../components/sections/Hero.astro';
 import { contrastRatio } from '../lib/contrast';
 
 const palette = [
-  { token: 'paper', hex: '#F2F3EF', use: 'Page background' },
-  { token: 'surface', hex: '#FAFAF8', use: 'Raised panels, frames' },
-  { token: 'ink', hex: '#121412', use: 'Text and headings' },
-  { token: 'ink-muted', hex: '#555A54', use: 'Secondary text, annotations, form borders' },
-  { token: 'rule', hex: '#D3D6D0', use: 'Dividers only (decorative)' },
-  { token: 'signal', hex: '#129A4C', use: 'Large type, dots, keylines — not small text' },
-  { token: 'signal-ink', hex: '#0B6B3A', use: 'Primary button fill, accent links' },
-  { token: 'live', hex: '#0B6B3A', use: '“● Live” status text (same as signal-ink)' },
+  { token: 'paper', hex: '#EEF3F2', use: 'Page background' },
+  { token: 'surface', hex: '#F8FBFA', use: 'Raised panels, frames' },
+  { token: 'ink', hex: '#0F1F1E', use: 'Text and headings' },
+  { token: 'ink-muted', hex: '#4F5F5D', use: 'Secondary text, annotations, form borders' },
+  { token: 'rule', hex: '#D0DBD9', use: 'Dividers only (decorative)' },
+  { token: 'signal', hex: '#12857E', use: 'Large type, dots, keylines — not small text' },
+  { token: 'signal-ink', hex: '#0E6E68', use: 'Primary button fill, accent links' },
+  { token: 'live', hex: '#0E6E68', use: '“● Live” status text (same as signal-ink)' },
 ].map((c) => ({
   ...c,
-  onPaper: contrastRatio(c.hex, '#F2F3EF'),
+  onPaper: contrastRatio(c.hex, '#EEF3F2'),
   dark: ['ink', 'ink-muted', 'signal', 'signal-ink', 'live'].includes(c.token),
 }));
 
@@ -86,7 +86,7 @@ const rating = (r: number) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA l
     <div class="container-site">
       <header class="brand-head">
         <p class="t-label">02</p>
-        <h2 class="t-h2">Type: Schibsted Grotesk + IBM Plex Mono</h2>
+        <h2 class="t-h2">Type: Chivo + Chivo Mono</h2>
         <p class="measure brand-sub">
           Grotesk for headings and body; mono only for tags, annotations, labels and metadata.
         </p>
@@ -145,8 +145,8 @@ const rating = (r: number) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA l
       </ul>
       <p class="brand-note measure">
         The page reads as paper and ink; signal appears once or twice per screen. White on signal-ink is
-        {contrastRatio('#FFFFFF', '#0B6B3A').toFixed(2)}:1. Form fields use ink-muted borders because rule
-        ({contrastRatio('#D3D6D0', '#F2F3EF').toFixed(2)}:1) is too faint for a control boundary.
+        {contrastRatio('#FFFFFF', '#0E6E68').toFixed(2)}:1. Form fields use ink-muted borders because rule
+        ({contrastRatio('#D0DBD9', '#EEF3F2').toFixed(2)}:1) is too faint for a control boundary.
       </p>
     </div>
   </section>
