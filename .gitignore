@@ -27,3 +27,6 @@ pnpm-debug.log*
 test-results/
 playwright-report/
 .lighthouseci/
+
+# taste skill working files (palette/hero history, browser profile)
+.taste-skill/
